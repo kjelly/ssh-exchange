@@ -38,3 +38,13 @@ MVP: command interface only; interactive TUI and HA are deferred.
 ## Encrypted messages
 
 See [client-side encryption](docs/encryption.md) for the new local `exchange` binary and file, GitHub, authorized_keys and SSSD providers.
+
+## Development without sshd
+
+Run `mise run dev` (requires local ssh-keygen, not sshd). Generates ignored test keys in .dev and listens only on 127.0.0.1:2222. In another terminal:
+
+    echo hello | ssh -F .dev/alice.conf exchange-dev send bob
+    ssh -F .dev/bob.conf exchange-dev inbox
+    ssh -F .dev/bob.conf exchange-dev read MESSAGE_ID
+
+Static Alice/Bob identities and host key are for development only. Never distribute test private keys or deploy exchange-dev to Pilot production. Production continues to use OpenSSH and SO_PEERCRED. Both transports share the core store and command parsing. Use mise run test for SSH integration tests; PAM/HBAC require separate production tests.

@@ -12,3 +12,6 @@ run = "go test -race ./..."
 
 [tasks.check]
 run = "go vet ./... && go test -race ./..."
+
+[tasks.dev]
+run = "sh scripts/dev-init.sh && go run ./cmd/exchange-dev"
