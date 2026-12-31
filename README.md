@@ -1,6 +1,6 @@
 # ssh-exchange
 
-Linux-only memory-backed, one-time string exchange over OpenSSH. No FreeIPA, Pilot, database or external Go dependencies. FreeIPA/SSSD can later supply NSS identities and SSH authentication.
+Linux-only memory-backed, one-time string exchange over OpenSSH. No FreeIPA, Pilot or database runtime dependency. The optional local encryption client uses age. FreeIPA/SSSD can later supply NSS identities and SSH authentication.
 
 ## Build
 
@@ -29,8 +29,12 @@ ssh -T alice@exchange sent
 ssh -T alice@exchange revoke MESSAGE_ID
 ```
 
-All messages are one-time read, default TTL 10m, maximum TTL 1h. Payloads up to 64 KiB; 32 pending outgoing and incoming messages per UID, 1024 globally. Inbox and sent list metadata only (numeric UIDs). Payload bytes are never intentionally persisted; daemon restarts lose all messages. Read consumes before delivery: connection failure can lose a message. Audit logs contain UID, operation and success only. Go memory clearing is best effort, not guaranteed secure erasure. Root and host administrators can access process memory. No end-to-end encryption. UID reuse must be avoided during message lifetime. All users with socket access are eligible senders; manage membership through the OS. Only send to authorized accounts.
+All messages are one-time read, default TTL 10m, maximum TTL 1h. Payloads up to 64 KiB; 32 pending outgoing and incoming messages per UID, 1024 globally. Inbox and sent list metadata only (numeric UIDs). Payload bytes are never intentionally persisted; daemon restarts lose all messages. Read consumes before delivery: connection failure can lose a message. Audit logs contain UID, operation and success only. Go memory clearing is best effort, not guaranteed secure erasure. Root and host administrators can access process memory. Legacy raw SSH commands do not provide end-to-end encryption; use the local encryption client for encrypted messages. UID reuse must be avoided during message lifetime. All users with socket access are eligible senders; manage membership through the OS. Only send to authorized accounts.
 
 Pilot integration: deploy binary and systemd unit using Ansible; manage group, SSH host and HBAC via FreeIPA. No runtime dependency on Pilot.
 
 MVP: command interface only; interactive TUI and HA are deferred.
+
+## Encrypted messages
+
+See [client-side encryption](docs/encryption.md) for the new local `exchange` binary and file, GitHub, authorized_keys and SSSD providers.
