@@ -12,3 +12,6 @@ run = "go test -mod=mod -race ./..."
 
 [tasks.check]
 run = "go vet -mod=mod ./... && go test -mod=mod -race ./..."
+
+[tasks.dev]
+run = "sh scripts/dev-init.sh && go run -mod=mod ./cmd/exchange-dev"
