@@ -21,4 +21,4 @@ The server stores age ciphertext only when this client is used. Legacy raw SSH s
 
 For Pilot, provision trusted fingerprint mappings and configure FreeIPA/SSSD on sender workstations. No FreeIPA dependency for local or GitHub development.
 
-Dependency checksums must be generated with mise run deps and committed before production release; the initial branch allows Go to resolve modules via -mod=mod.
+Dependency checksums are pinned in go.sum. After changing dependencies, run mise run deps and commit go.mod and go.sum.

@@ -5,10 +5,10 @@ go = "1.26"
 run = "go mod tidy"
 
 [tasks.build]
-run = "mkdir -p bin && go build -mod=mod -o bin/ssh-exchange ./cmd/ssh-exchange && go build -mod=mod -o bin/exchange ./cmd/exchange"
+run = "mkdir -p bin && go build -o bin/ssh-exchange ./cmd/ssh-exchange && go build -o bin/exchange ./cmd/exchange"
 
 [tasks.test]
-run = "go test -mod=mod -race ./..."
+run = "go test -race ./..."
 
 [tasks.check]
-run = "go vet -mod=mod ./... && go test -mod=mod -race ./..."
+run = "go vet ./... && go test -race ./..."
