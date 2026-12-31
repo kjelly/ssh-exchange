@@ -57,13 +57,15 @@ func connection(raw net.Conn,cfg *ssh.ServerConfig,users map[string]account,s *c
  conn,chans,reqs,e:=ssh.NewServerConn(raw,cfg);if e!=nil{return};defer conn.Close()
  go ssh.DiscardRequests(reqs)
  uid:=users[conn.User()].uid
- // One session per connection; reject forwarding channels.
+ // One session per connection; reject forwarding channels. After the session,
+ // let the client disconnect first (bounded by the deadline above): closing the
+ // socket early makes OpenSSH report failure (255) for successful commands.
  accepted:=false
  for incoming:=range chans{
   if incoming.ChannelType()!="session"||accepted{_ = incoming.Reject(ssh.Prohibited,"session only");continue}
   ch,requests,e:=incoming.Accept();if e!=nil{return};accepted=true
   session(ch,requests,uid,s)
-  return
+  go ssh.DiscardRequests(requests)
  }
 }
 func run()error{

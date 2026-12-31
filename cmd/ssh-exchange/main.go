@@ -3,11 +3,7 @@
 package main
 
 import (
-
-
-
  "encoding/json"
-
  "fmt"
  "io"
  "github.com/kjelly/ssh-exchange/internal/core"
@@ -17,7 +13,6 @@ import (
  "os/user"
  "strconv"
  "strings"
-
  "syscall"
  "time"
 )
