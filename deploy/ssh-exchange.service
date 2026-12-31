@@ -1,0 +1,22 @@
+[Unit]
+Description=SSH Exchange memory-only daemon
+After=network.target
+
+[Service]
+User=ssh-exchange
+Group=exchange-users
+RuntimeDirectory=ssh-exchange
+RuntimeDirectoryMode=0750
+ExecStart=/usr/local/bin/ssh-exchange daemon
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+LimitCORE=0
+MemoryMax=256M
+TasksMax=128
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
